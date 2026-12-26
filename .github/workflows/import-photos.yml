@@ -1,0 +1,31 @@
+name: Import the organization's original photos
+# One-time copy of EPLC's own photos and logos from the old sites into source-photos/.
+# Runs when source-photos/list.txt changes. Each line: <address> <file name>.
+on:
+  push:
+    paths: [source-photos/list.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          cd source-photos
+          ok=0; bad=0
+          while read -r url name; do
+            [ -z "$url" ] && continue
+            mkdir -p "$(dirname "$name")"
+            if curl -fsSL --retry 3 -A "Mozilla/5.0" -o "$name" "$url"; then ok=$((ok+1)); else echo "FAILED $url"; rm -f "$name"; bad=$((bad+1)); fi
+          done < list.txt
+          echo "downloaded $ok, failed $bad"
+      - name: Save
+        run: |
+          git config user.name "Jacques Mofa"
+          git config user.email "245858745+jacquesmofa@users.noreply.github.com"
+          git add source-photos
+          git diff --cached --quiet || git commit -m "Original EPLC photos and logos from the previous sites"
+          git push
