@@ -1,0 +1,25 @@
+name: Live check (by hand)
+
+# Checks the live site from outside: every page, icons, share pictures, server headers, blocked files, old addresses.
+# Actions > Live check > Run workflow.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check eritreanparentslc.ca
+        run: |
+          S=https://eritreanparentslc.ca
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36'
+          row() { printf '%s  %s\n' "$(curl -s -o /dev/null -A "$UA" -w '%{http_code} %{content_type} %{size_download}B %{redirect_url}' "$S$1")" "$1"; }
+          echo "== Files"; for p in / /favicon.ico /favicon-32.png /favicon-96.png /apple-touch-icon.png /icon-192.png /icon-512.png /icon-maskable-512.png /site.webmanifest /social/en/home.jpg /social/ar/home.jpg /social/ti/events.jpg /social/fr/faq.jpg /.well-known/security.txt /1676cc4668230cb9662f72e5d507d680.txt /sitemap.xml /robots.txt; do row "$p"; done
+          echo "== Must be blocked or missing"; for p in /wp-admin.zip /eritreanparentslc-website.zip /wp-login.php /wp-admin/ /asset-manifest.json /.htaccess /.ftp-deploy-sync-state.json; do row "$p"; done
+          echo "== Forwards"; for p in /about-us /contact-us /en/about /board-of-directors/ /index.php /about/ /about.html; do row "$p"; done
+          echo "== http and www"; curl -s -o /dev/null -A "$UA" -w '%{http_code} -> %{redirect_url}\n' http://eritreanparentslc.ca/about; curl -s -o /dev/null -A "$UA" -w '%{http_code} -> %{redirect_url}\n' https://www.eritreanparentslc.ca/fr || true
+          echo "== Headers of /ar"; curl -sI -A "$UA" "$S/ar" | grep -iE '^(HTTP|content-type|content-security|strict-transport|x-content|referrer|x-frame|permissions|cache-control|content-encoding)' 
+          echo "== gzip"; curl -s -o /dev/null -A "$UA" -H 'Accept-Encoding: gzip' -w '%{size_download} bytes gzip\n' "$S/assets/$(curl -s -A "$UA" $S/ | grep -o 'assets/index-[^"]*\.js' | head -1 | sed 's#assets/##')"
+          echo "== Share tags on /fr/faq"; curl -s -A "$UA" "$S/fr/faq" | grep -oE '<(meta (property|name)="(og|twitter):[^"]+" content="[^"]{0,90}|title>[^<]*|link rel="(canonical|manifest|icon|apple-touch-icon)"[^>]*)' 
+          echo "== Every sitemap page"; BAD=0; for u in $(curl -s -A "$UA" $S/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's#<loc>##;s#</loc>##'); do C=$(curl -s -o /dev/null -A "$UA" -w '%{http_code}' "$u"); [ "$C" = 200 ] || { echo "$C $u"; BAD=$((BAD+1)); }; done; echo "pages not 200: $BAD"
+          echo "== Every share picture"; for l in en fr ar ti; do for p in home about board partners programs events gallery faq donate contact privacy accessibility; do C=$(curl -s -o /dev/null -A "$UA" -w '%{http_code}' "$S/social/$l/$p.jpg"); [ "$C" = 200 ] || echo "$C /social/$l/$p.jpg"; done; done; echo "share pictures checked"
