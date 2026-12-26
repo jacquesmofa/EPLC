@@ -17,7 +17,6 @@ export default function Home() {
   const lb = shots.map((g) => ({ src: photoUrl(g.id), alt: t(`gallery.alt.${g.id}`) }));
   const values = tv<{ t: string; d: string }[]>('home.values');
   const years = yearsSince(site.founded);
-  const greet = [...LANGS, ...LANGS];
 
   return (
     <>
@@ -42,22 +41,6 @@ export default function Home() {
           <figcaption className="mx-auto mt-3 w-fit border-s-[3px] border-ember ps-2.5 text-[.8rem] text-soft">{t('home.heroCaption')}</figcaption>
         </figure>
       </section>
-
-      {/* Welcome in the four languages */}
-      <div className="overflow-hidden bg-olive py-6 text-[#fbf7ee]" aria-label={LANGS.map((l) => l.welcome).join(' · ')}>
-        <div className="marquee" aria-hidden>
-          {[0, 1].map((k) => (
-            <div key={k} className="flex shrink-0 items-center gap-8 pe-8">
-              {greet.map((l, i) => (
-                <span key={i} className="flex items-center gap-8">
-                  <span lang={l.locale} dir={l.dir} className={`whitespace-nowrap ${l.code === 'ar' ? "font-['Amiri'] text-[2.2rem]" : l.code === 'ti' ? "font-['Noto_Serif_Ethiopic'] text-[1.9rem]" : `font-[Cormorant] font-semibold text-[2.5rem] ${l.code === 'fr' ? 'italic' : ''}`}`}>{l.welcome}</span>
-                  <span className="text-[1.1rem] text-gold">◆</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
 
       {/* Vision + three values */}
       <section className="border-b border-line">
@@ -195,11 +178,28 @@ export default function Home() {
             <div><p className="kicker">{t('home.partnersKicker')}</p><h2 className="mt-3 max-w-2xl text-[1.9rem] leading-tight sm:text-[2.3rem]">{t('home.partnersTitle')}</h2></div>
             <Link to={to('/partners')} className="link-line text-olive-deep">{t('nav.partners')}<Icon name="arrow" className="flip h-4 w-4" /></Link>
           </div>
-          <ul className="mt-10 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-4 lg:grid-cols-7">
-            {[...funders, ...affiliates].slice(0, 14).map((p) => (
-              <li key={p.name}><img src={p.logo} alt={p.name} width={250} height={125} loading="lazy" className="mx-auto h-16 w-auto object-contain mix-blend-multiply" /></li>
+          <div className="logo-rows mt-10 space-y-5" dir="ltr">
+            {[[...funders, ...affiliates.slice(0, 3)], affiliates.slice(3)].map((row, r) => (
+              <div key={r} className="logo-mask overflow-hidden">
+                <ul className={`logo-track flex w-max items-center ${r ? 'logo-track-rev' : ''}`}>
+                  {[0, 1].map((copy) => row.map((p) => (
+                    <li key={`${copy}-${p.name}`} className="shrink-0 px-3" aria-hidden={copy ? true : undefined}>
+                      {p.url ? (
+                        <a href={p.url} target="_blank" rel="noopener" tabIndex={copy ? -1 : undefined} title={p.name}
+                          className="grid h-24 w-52 place-items-center rounded-[4px] border border-line bg-white px-5 transition hover:-translate-y-0.5 hover:border-gold-line hover:shadow-[0_10px_24px_-16px_rgb(107_82_66/.5)]">
+                          <img src={p.logo} alt={copy ? '' : `${p.name} (${t('ui.visitSite')})`} width={250} height={125} loading="lazy" className="max-h-16 w-auto object-contain" />
+                        </a>
+                      ) : (
+                        <span title={p.name} className="grid h-24 w-52 place-items-center rounded-[4px] border border-line bg-white px-5">
+                          <img src={p.logo} alt={copy ? '' : p.name} width={250} height={125} loading="lazy" className="max-h-16 w-auto object-contain" />
+                        </span>
+                      )}
+                    </li>
+                  )))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 

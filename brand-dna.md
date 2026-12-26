@@ -22,10 +22,11 @@ as too colourful and childish.
   numbered sections (01–04 in terracotta), photo captions with a terracotta bar, 4 px corners only, generous white space.
 - Signature moment: the olive wreath, drawn stem by stem with leaves opening, around a round photo of EPLC's own people,
   with a terracotta "20 years with families" seal (counts up every year from 2006).
-- Second signature: the welcome band, "Welcome · Bienvenue · أهلاً وسهلاً · እንቋዕ ብደሓን መጻእኩም" drifting slowly.
+- Home affiliates & funders: two rows of logo cards drifting in opposite directions (top left, bottom right), pausing on
+  hover; still and wrapped with reduced motion. (The four-language welcome band was removed on 26 Dec at Jacques' request.)
 - Imagery: only EPLC's real photos (old demo site + earlier site + EriParent folder), shown as they are; event posters
   as paper sheets with a soft shadow. No stock photos are used.
-- Motion: gentle rise-in on scroll, the wreath drawing itself, the welcome band drifting; all off with reduced motion.
+- Motion: gentle rise-in on scroll, the wreath drawing itself, the logo rows drifting; all off with reduced motion.
 
 ## Never reused from other clients
 Checked against the studio list: no other client uses Cormorant, Schibsted Grotesk, Amiri, Noto Kufi Arabic or

@@ -112,12 +112,12 @@ html[lang^='ti'] .hero-title { line-height: 1.18; }
 .js .wreath .wreath-leaf { opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: center; transition: opacity .5s ease, transform .6s var(--ease-soft); transition-delay: calc(500ms + var(--i) * 70ms); }
 .js .wreath.is-in .wreath-leaf { opacity: 1; transform: none; }
 
-/* Welcome band: the four greetings drift slowly. */
-.marquee { display: flex; width: max-content; animation: drift 46s linear infinite; }
-[dir='rtl'] .marquee { animation-name: drift-rtl; }
-.marquee:hover { animation-play-state: paused; }
-@keyframes drift { to { transform: translateX(-50%); } }
-@keyframes drift-rtl { to { transform: translateX(50%); } }
+/* Affiliates & funders: two rows of logos drifting in opposite directions; pause on hover or keyboard focus. */
+.logo-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.logo-track { animation: logo-drift 48s linear infinite; }
+.logo-track-rev { animation-direction: reverse; }
+.logo-mask:hover .logo-track, .logo-mask:focus-within .logo-track { animation-play-state: paused; }
+@keyframes logo-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Reading progress line under the top strip. */
 .progress { position: fixed; inset-inline: 0; top: 0; height: 3px; z-index: 70; background: linear-gradient(90deg, var(--color-olive), var(--color-gold)); transform-origin: left; transform: scaleX(var(--p, 0)); }
@@ -129,7 +129,9 @@ html[lang^='ti'] .hero-title { line-height: 1.18; }
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal], .js .wreath .wreath-stem, .js .wreath .wreath-leaf { opacity: 1 !important; transform: none !important; transition: none !important; stroke-dashoffset: 0 !important; }
-  .marquee, .page-in { animation: none !important; }
+  .page-in { animation: none !important; }
+  .logo-track { animation: none !important; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 1rem; }
+  .logo-track li[aria-hidden] { display: none; }
   .photo-hover img { transition: none; }
 }
 
