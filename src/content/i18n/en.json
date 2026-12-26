@@ -1,0 +1,643 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "aboutUs": "About us",
+    "board": "Board of directors",
+    "partners": "Affiliates & funders",
+    "programs": "Programs",
+    "events": "Events",
+    "gallery": "Gallery",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "donate": "Donate",
+    "menu": "Open menu",
+    "closeMenu": "Close menu",
+    "main": "Main menu"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "language": "Language",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "photo": "Photo",
+    "of": "of",
+    "readBio": "Read full biography",
+    "hideBio": "Show less",
+    "callUs": "Call us",
+    "writeUs": "Write to us",
+    "openMap": "Open in Google Maps",
+    "openGallery": "Open the full gallery",
+    "allPrograms": "All programs",
+    "upcoming": "See upcoming events",
+    "aboutUs": "About us",
+    "backHome": "Back to the home page",
+    "visitSite": "Visit website",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "accessibility": "Accessibility",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Office hours",
+    "breadcrumb": "Breadcrumb",
+    "viewPoster": "View the poster",
+    "copy": "Copy",
+    "copied": "Copied",
+    "zoom": "Enlarge photo"
+  },
+  "top": {
+    "line": "Toronto · Since 2006 · A not-for-profit for newcomer families"
+  },
+  "days": {
+    "weekdays": "Monday to Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
+  },
+  "home": {
+    "metaTitle": "Eritrean Parents Liaison Council | Newcomer families, Toronto",
+    "metaDesc": "Since 2006, EPLC has helped newcomer parents in the Greater Toronto Area support their children at school: advocacy, workshops, youth programs and counselling.",
+    "kicker": "Our mission",
+    "titleA": "Empowering new beginnings for newcomer parents",
+    "titleB": "and children.",
+    "lead": "Since 2006 we have stood beside newcomer families in the Greater Toronto Area, in school meetings, in workshops and at the kitchen table, so every child can integrate, thrive and succeed.",
+    "ctaSupport": "Get support for your child",
+    "ctaEvents": "See our events",
+    "sealYears": "years with families",
+    "heroCaption": "Youth leaders on stage at an EPLC community gathering.",
+    "visionKicker": "Our vision",
+    "visionA": "Empower newcomer parents and their school-age children to seamlessly",
+    "visionB": "integrate, thrive, settle and succeed.",
+    "values": [
+      {
+        "t": "Equity",
+        "d": "No discrimination, at any level."
+      },
+      {
+        "t": "Dignity",
+        "d": "The value of every person."
+      },
+      {
+        "t": "Respect",
+        "d": "For every tradition and heritage."
+      }
+    ],
+    "servicesTitleA": "A bridge between",
+    "servicesTitleB": "home and school",
+    "galleryKicker": "Gallery",
+    "galleryTitleA": "Twenty years,",
+    "galleryTitleB": "in pictures",
+    "galleryQuote": "“The success of the children is the priority in our agenda.”",
+    "archiveTitleA": "From our archive:",
+    "archiveTitleB": "events through the years",
+    "archiveLead": "Conferences and workshops for parents since 2010",
+    "founderQuote": "“Nura became involved with the settlement of newcomer parents and children in Toronto in the early 2000s, and has advocated for families in the Toronto education system ever since.”",
+    "founderRole": "Founder & Volunteer Executive Director · Share the Light Award 2017 · Distinguished Mother’s Award 2018",
+    "voicesKicker": "In their words",
+    "voicesTitleA": "What our community",
+    "voicesTitleB": "says",
+    "boardKicker": "Board of directors",
+    "boardTitle": "Volunteers from the settlement, school and community sectors.",
+    "boardAll": "Meet the full board",
+    "partnersKicker": "Affiliates & funders",
+    "partnersTitle": "We are grateful to the organizations that stand with us.",
+    "joinKicker": "Join our mission",
+    "joinTitleA": "Volunteer, donate,",
+    "joinTitleB": "advocate.",
+    "joinText": "Every workshop, school meeting and summer program happens because volunteers and donors give their time and support. There is a place for you.",
+    "joinVolunteer": "Volunteer with us",
+    "joinDonate": "Make a donation"
+  },
+  "services": {
+    "advocacy": {
+      "short": "Advocacy",
+      "name": "Advocacy in the school system",
+      "teaser": "Assessments, IEPs, placement and anti-discrimination support, at your side in every school meeting.",
+      "body": "We guide and support parents so they can advocate effectively for their children’s educational needs and rights. We explain school policies, go with you to meetings, help you prepare your questions and make sure your child is treated fairly."
+    },
+    "workshops": {
+      "short": "Workshops",
+      "name": "Parenting workshops & conferences",
+      "teaser": "Parenting workshops and the annual parents’ conference: wellness, special education, bullying.",
+      "body": "Practical, friendly workshops and courses for parents and guardians: talking with your children, the teenage years, homework help, special education, bullying and mental health. Our parents’ conferences bring families, educators and speakers together for a full day of learning."
+    },
+    "youth": {
+      "short": "Children & youth",
+      "name": "Children & youth programs",
+      "teaser": "March Break, summer and after-school programs, STEM, mentorship and leadership.",
+      "body": "Activities during March Break, winter break and the summer holidays, after-school support, leadership and volunteer opportunities for youth, and learning in science, technology, engineering and mathematics."
+    },
+    "counselling": {
+      "short": "Counselling",
+      "name": "Counselling & family support",
+      "teaser": "Confidential counselling, women’s programs, employment and financial literacy.",
+      "body": "Compassionate and confidential counselling to help families through personal, social and emotional challenges, and support for women, job seekers and families planning their finances."
+    },
+    "resources": {
+      "short": "Information",
+      "name": "Information & resources",
+      "teaser": "Clear information on schools, special education and community services.",
+      "body": "One place for the information newcomer families need: how Ontario schools work, special education services, community programs and government support, explained in plain words and in your language."
+    },
+    "homeSchool": {
+      "short": "Home & school",
+      "name": "Communication between home and school",
+      "teaser": "Understanding report cards, parent-teacher interviews and school councils.",
+      "body": "We bridge the gap between families and school staff. We help parents understand report cards, take part in parent-teacher interviews and school councils, and build strong relationships with their children’s teachers."
+    }
+  },
+  "priorities": {
+    "curricula": {
+      "t": "School-age curricula",
+      "d": "Learning programs built for school-age children, to strengthen the foundations of their education."
+    },
+    "afterSchool": {
+      "t": "After-school programs",
+      "d": "Homework support, enrichment and a safe place to be after the school day."
+    },
+    "breaks": {
+      "t": "March Break & summer programs",
+      "d": "Active, educational days during March Break, the winter break and the summer holidays."
+    },
+    "youthPrograms": {
+      "t": "Youth programs",
+      "d": "Leadership, personal development and community engagement for young people."
+    },
+    "women": {
+      "t": "Women’s program",
+      "d": "Workshops, resources and connections that support women’s well-being and integration."
+    },
+    "prevention": {
+      "t": "Gang & gun prevention",
+      "d": "Education and mentoring that help youth stay safe and choose a positive path."
+    },
+    "employment": {
+      "t": "Employment & career counselling",
+      "d": "Career advice, résumé building and job search support."
+    },
+    "stem": {
+      "t": "STEM",
+      "d": "Science, technology, engineering and mathematics activities that spark curiosity."
+    },
+    "mentorship": {
+      "t": "Mentorship",
+      "d": "Newcomers and youth matched with experienced mentors."
+    },
+    "financial": {
+      "t": "Financial literacy",
+      "d": "Budgeting and planning skills for a stable future."
+    },
+    "volunteer": {
+      "t": "Volunteer opportunities",
+      "d": "Newcomer parents and youth gain experience by giving back."
+    },
+    "needs": {
+      "t": "Continuous needs analysis",
+      "d": "We listen to families regularly so our programs follow what the community needs."
+    },
+    "online": {
+      "t": "Technology & online programs",
+      "d": "Technology training and online sessions that make learning easier to reach."
+    }
+  },
+  "about": {
+    "title": "About us",
+    "kicker": "Who we are",
+    "lead": "The Eritrean Parents Liaison Council helps newcomer parents and their children settle, integrate and succeed in Canada, with a special focus on success at school.",
+    "storyKicker": "Our story",
+    "storyTitleA": "A model for newcomer families,",
+    "storyTitleB": "registered in 2006",
+    "story": [
+      "The Eritrean Parents Liaison Council was established after a model was developed to facilitate the integration of newcomer African parents and their children, particularly those of Somali and Eritrean origin. EPLC was registered as a not-for-profit organization in 2006.",
+      "We provide parenting services and support through workshops, courses and parent engagement resources that help build student success, for parents and guardians across the Greater Toronto Area.",
+      "We also offer programs to newcomers, low-income families, visible minorities and socially excluded groups living in Canada, to improve their well-being and their social and economic situation.",
+      "EPLC works hand in hand with organizations and stakeholders through a grassroots network across the country. It is run by volunteers: directors serve without pay, and all revenues are used solely to advance our objectives."
+    ],
+    "visionKicker": "Vision",
+    "vision": "Empower newcomer parents and their school-age children to seamlessly integrate, thrive, settle and succeed!",
+    "missionKicker": "Mission",
+    "mission": "To transform the lives of newcomer parents and children by providing programs and services through education, community engagement and integration in the Canadian community.",
+    "taglineKicker": "Tagline",
+    "tagline": "Empowering new beginnings for newcomer parents and children!",
+    "valuesKicker": "Our values",
+    "valuesTitle": "The principles behind every decision",
+    "values": [
+      {
+        "t": "Equity",
+        "d": "Equitable treatment and the elimination of discrimination in all its forms, at every level of the organization and in every program."
+      },
+      {
+        "t": "Diversity",
+        "d": "Diversity among staff, volunteers and audiences, with full participation in programs, policy and decision-making."
+      },
+      {
+        "t": "Rights",
+        "d": "The right of every person to mutual respect, and acceptance of others without bias of any kind."
+      },
+      {
+        "t": "Respect",
+        "d": "Respect, dignity, fairness, caring, equality and self-esteem, in an environment that honours diverse traditions, heritages and experiences."
+      },
+      {
+        "t": "Inclusivity",
+        "d": "We respect and value diverse life challenges and create an environment that includes everyone."
+      },
+      {
+        "t": "Dependability",
+        "d": "We help the people we serve become self-sufficient."
+      },
+      {
+        "t": "Honesty",
+        "d": "Honesty backed by action, out of respect for what is right and for ethical and moral integrity."
+      },
+      {
+        "t": "Transparency",
+        "d": "We are authentic in the way we speak about ourselves, inside and outside the organization."
+      },
+      {
+        "t": "Dignity",
+        "d": "We acknowledge and honour the fundamental value and dignity of every individual."
+      }
+    ],
+    "guidedTitle": "All our work is guided by",
+    "guided": [
+      "Innovation",
+      "Health and well-being",
+      "Sustainability"
+    ],
+    "objectivesKicker": "What we set out to do",
+    "objectivesTitle": "Our objectives",
+    "objectives": [
+      "Improve the lives of newcomer children, seniors, women and youth.",
+      "Give families one-on-one support to access quality education.",
+      "Support new immigrant families with resources and connect them to their home school.",
+      "Be the bridge between schools and parents when questions about teaching and learning arise.",
+      "Offer free counselling, and help with school and school council matters.",
+      "Provide technology training to improve learning.",
+      "Hold information sessions, workshops and seminars for parents of school-age children.",
+      "Offer activities for school-age children during March Break, the winter break and the summer.",
+      "Create volunteer opportunities for newcomer parents and youth."
+    ],
+    "languagesKicker": "Your language",
+    "languagesTitle": "We speak with you in your language",
+    "languagesText": "Our team includes people who speak Arabic, Tigrinya and Tigre, and this website is available in English, French, Arabic and Tigrinya. Interpretation can be arranged for our events on request.",
+    "boardLink": "Meet our board",
+    "partnersLink": "Our affiliates and funders",
+    "prioritiesKicker": "Looking ahead",
+    "prioritiesTitle": "Our strategic priorities",
+    "prioritiesLead": "Our strategic plan sets the road for the years ahead.",
+    "strategic": [
+      "Fundraising strategies and a strategic fundraising plan",
+      "Better spaces: a youth music studio, a youth and family lounge, a computer lab, Arabic and cultural classes, a weekly podcast",
+      "New partnerships",
+      "Stronger governance and policies",
+      "Reviewing program objectives to grow our capacity",
+      "Developing strong grant projects and programs",
+      "Closing the social gaps affecting marginalized Eritrean families",
+      "More student and community volunteers",
+      "Social enterprise development",
+      "Board and staff training",
+      "Marketing and branding",
+      "Program effectiveness"
+    ]
+  },
+  "board": {
+    "title": "Board of directors",
+    "kicker": "Leadership",
+    "lead": "EPLC’s directors are volunteers who provide oversight, leadership and strategic direction, with accountability and transparency.",
+    "intro": [
+      "The management and direction of EPLC is entrusted to a committed board of directors, elected by the members of the corporation. Directors serve without pay and promote EPLC’s objectives to the best of their ability.",
+      "The board meets every month and works through active standing committees and ad-hoc committees formed when needed. Its responsibilities include strategic planning, sound financial management, policies and procedures, and all legal obligations."
+    ],
+    "people": {
+      "nura": {
+        "role": "Founder & Volunteer Executive Director",
+        "short": "Founder of EPLC and School Community Advisor with the Toronto District School Board.",
+        "bio": [
+          "Nura Aman is the founder and volunteer Executive Director of the Eritrean Parents Liaison Council. She is a School Community Advisor with the Toronto District School Board (Model Schools), serving inner-city schools so that every student succeeds academically and develops a positive sense of well-being, and every family and community has access to opportunities and social support.",
+          "Nura became involved with the settlement of newcomer parents and children in Toronto in the early 2000s and has since become an advocate supporting parents and children in the Toronto education system.",
+          "She has received numerous awards, including the Karen Community Award in 2016 for her unfailing dedication to inspiring others and serving the community, the Share the Light Award in 2017 for Outstanding Community Impact, and the Distinguished Mother’s Award in 2018 for her passionate volunteerism for the social health and stability of families.",
+          "Nura is a graduate of York University (Arts and Professional Studies, Gender and Women’s Studies), Humber College (Social Service Work) and George Brown College (Community Work and Settlement Work)."
+        ]
+      },
+      "nora": {
+        "role": "Board Chair",
+        "short": "Settlement worker in Toronto schools since 2001.",
+        "bio": [
+          "In Algeria, Nora Hachemi was a teacher and a guidance counsellor. Since 2001 she has worked in the settlement sector, assisting newcomer parents in elementary schools and newcomer students in high schools, as well as students who are not new to Canada but new to its school system.",
+          "To help families become familiar with the school system, Nora works closely with teachers and administrators on the needs and issues immigrant parents face when they support their children at school. She brings community agencies into schools for workshops and information sessions, and provides ongoing training in schools and in the community.",
+          "One of her most important roles is to facilitate communication between parents, school administrators and teachers, and to inform parents of their rights and responsibilities in the Canadian school system: a bridge that plays a big part in every child’s success."
+        ]
+      },
+      "grace": {
+        "role": "Secretary",
+        "short": "More than 20 years in Toronto’s immigrant neighbourhoods.",
+        "bio": [
+          "For over 20 years, Grace Diaz has served marginalized immigrant neighbourhoods, including Parkdale and Lawrence Heights, with the Toronto District School Board and several community organizations, as an Essential Skills Upgrading Instructor, Program Facilitator, Community Educator and Health Promoter.",
+          "Grace brings an anti-oppression and Afro-Indigenous framework, knowledge and cultural practice to all her work. These lenses help her engage creatively in dialogue and action that empower women, children and whole communities, and open access to the knowledge, tools and support needed not only to survive but to thrive in a new country."
+        ]
+      },
+      "fouzia": {
+        "role": "Treasurer",
+        "short": "Employment counsellor, trainer and Red Cross instructor.",
+        "bio": [
+          "Fouzia Noor is a certified CPR and First Aid instructor with the Canadian Red Cross. She has written manuals on behavioural management, customer service and ethics, works as an international trainer and is preparing her first book, on smart living.",
+          "She has worked with the Learning Enrichment Foundation as a project coordinator and employment counsellor, and with the Youth Assisting Youth organization."
+        ]
+      },
+      "annette": {
+        "role": "Board Member at Large",
+        "short": "Provides parenting services to families.",
+        "bio": [
+          "Annette Gordan provides parenting services and supports EPLC’s workshops, courses and parent engagement resources for parents and guardians across the Greater Toronto Area."
+        ]
+      },
+      "yasin": {
+        "role": "Board Member at Large",
+        "short": "IT professional: networks, databases and cloud systems.",
+        "bio": [
+          "Yasin Awed is an IT professional with extensive experience in network support, databases, cloud computing and systems. He is an excellent communicator and problem solver, always willing to go beyond his core responsibilities to help the organization reach its goals."
+        ]
+      }
+    }
+  },
+  "partners": {
+    "title": "Affiliates & funders",
+    "kicker": "Acknowledgements",
+    "lead": "EPLC’s work is possible thanks to the organizations, schools and funders who have supported us over the years.",
+    "affiliatesTitle": "Our affiliates",
+    "affiliatesText": "These organizations and businesses have supported EPLC over the years. Our board of directors acknowledges their great contribution: their wisdom and expertise, the spaces they provided, and their help with promotion and publicity.",
+    "fundersTitle": "Our funders",
+    "fundersText": "The Executive Director and the board thank our funders for their financial contribution. We could never do what we do without you.",
+    "joinTitle": "Would your organization like to work with us?",
+    "joinText": "We welcome partnerships with schools, agencies and businesses that share our commitment to newcomer families."
+  },
+  "programs": {
+    "title": "Programs & services",
+    "kicker": "What we do",
+    "lead": "Parenting services, advocacy and programs for children and youth, offered to parents and guardians across the Greater Toronto Area.",
+    "servicesKicker": "Our services",
+    "servicesTitle": "Six ways we support your family",
+    "prioritiesKicker": "Our programs",
+    "prioritiesTitle": "Programs for every member of the family",
+    "prioritiesLead": "These are the programs we run and continue to grow, as set out in our strategic plan.",
+    "whoTitle": "Who we serve",
+    "who": "Newcomer parents and their school-age children, especially families of Eritrean and Somali origin, as well as low-income families, visible minorities and socially excluded groups across the Greater Toronto Area and Ontario.",
+    "askTitle": "Not sure where to start?",
+    "askText": "Call or write to us. We will listen, explain your options and point you to the right program or service."
+  },
+  "events": {
+    "title": "Events",
+    "kicker": "Gatherings & workshops",
+    "lead": "Parents’ conferences, workshops and training programs that bring families, schools and community together.",
+    "nextTitle": "Our next events",
+    "nextText": "New workshops and gatherings are announced by phone, by email and through our partner schools. Contact us to hear about the next one, or to ask for a workshop for your school or community group.",
+    "nextCta": "Ask about upcoming events",
+    "archiveKicker": "Archive",
+    "archiveTitle": "Events through the years",
+    "archiveLead": "A look back at some of the conferences and workshops EPLC has organized for parents.",
+    "free": "Free",
+    "freeNote": "Free registration · child minding and interpretation on request",
+    "list": {
+      "e2019": {
+        "title": "Parent Leader Training Program",
+        "time": "10:00 a.m. to 3:00 p.m.",
+        "text": "A free five-day training for Eritrean families with school-age children, brought by EPLC with the support of Toronto Public Health."
+      },
+      "e2016": {
+        "title": "Free workshops for parents and guardians",
+        "time": "Saturdays, 10:00 a.m. to 3:00 p.m.",
+        "text": "Parent Leader Training, supported by the Parent Engagement Office of the Ontario Ministry of Education. Parents learned how Ontario schools work, their rights and responsibilities, and how to speak with school staff, with a certificate at the end."
+      },
+      "e2014": {
+        "title": "3rd Annual Parents’ Conference: Changes, Challenges and Choices",
+        "time": "9:00 a.m. to 3:30 p.m.",
+        "text": "A keynote and a panel of educators and community leaders, then workshops on wellness and mental health, special education, the bullying epidemic, understanding children’s behaviour, middle and high school, and homework help."
+      },
+      "e2013": {
+        "title": "2nd Annual Conference: Engaging Parents in Support of Student Achievement and Well-being",
+        "time": "8:00 a.m. to 3:30 p.m.",
+        "text": "Keynote by Annie Kidder of People for Education, with workshops on bullying, parent leadership, healthy eating, physical education, parent engagement and the environment."
+      },
+      "e2010": {
+        "title": "Engaging Families for Student Success: Newcomer Parent Conference",
+        "time": "8:30 a.m. to 3:30 p.m.",
+        "text": "Workshops on helping children with math, bullying and cyber safety, making the most of parent-teacher interviews, the school settlement worker and homework help, made possible by a Parents Reaching Out grant from the Ministry of Education."
+      }
+    }
+  },
+  "gallery": {
+    "title": "Gallery",
+    "kicker": "Twenty years, in pictures",
+    "lead": "Workshops, conferences, youth programs and community gatherings: moments shared with EPLC families.",
+    "filters": "Show photos",
+    "cats": {
+      "all": "All",
+      "conferences": "Conferences",
+      "workshops": "Workshops",
+      "youth": "Youth",
+      "community": "Community"
+    },
+    "count": "{n} photos",
+    "alt": {
+      "youth-on-stage": "Youth leaders in red EPLC shirts seated on stage",
+      "families-and-children": "Families and children together at an EPLC event",
+      "youth-volunteers": "Two smiling youth volunteers in red shirts",
+      "certificate-ceremony": "A parent receives her certificate at an EPLC ceremony",
+      "conference-hall": "Parents listening to a speaker at an EPLC conference",
+      "warm-welcome": "Community members greeting each other at an event",
+      "coffee-and-talk": "Two women talking over coffee at an EPLC gathering",
+      "youth-certificates": "Youth volunteers holding their certificates",
+      "friends-outdoors": "Two women smiling outdoors after an EPLC event",
+      "friends-smiling": "Two women smiling together at a community event",
+      "parent-conversation": "A parent and a volunteer in conversation",
+      "library-workshop": "Mothers taking part in a workshop in a library",
+      "parent-workshop": "A facilitator speaking to parents at a workshop",
+      "computer-lab-session": "Parents seated together during a session in a computer lab",
+      "settlement-worker": "A settlement worker in a school library",
+      "youth-program-booth": "A youth program information booth at a conference",
+      "resource-table": "A volunteer at a resource table with books for families",
+      "school-guests": "Two guests at an EPLC school event",
+      "recognition": "Two community members receive recognition at an EPLC event"
+    }
+  },
+  "voices": {
+    "fatima": {
+      "role": "Parent",
+      "quote": "EPLC has been an invaluable resource for our family. Their parenting workshops provided us with the tools and confidence to support our children’s education in Canada."
+    },
+    "ahmed": {
+      "role": "Volunteer",
+      "quote": "Volunteering with EPLC has been a truly rewarding experience. It’s inspiring to see the direct impact their programs have on integrating newcomers."
+    },
+    "zahara": {
+      "role": "Newcomer parent",
+      "quote": "The team at EPLC is incredibly dedicated. They helped me navigate the Canadian education system for my children and connected me with crucial community services."
+    },
+    "jacques": {
+      "role": "IT/Tech Support Intern",
+      "quote": "My internship at EPLC was fantastic! I honed my IT and tech support skills in a supportive environment, and it was rewarding to contribute to such a vital organization."
+    }
+  },
+  "faq": {
+    "title": "Questions & answers",
+    "kicker": "FAQ",
+    "lead": "Answers to the questions parents ask us most. If you do not find yours, call or write to us.",
+    "items": [
+      {
+        "q": "What is the main focus of EPLC?",
+        "a": "EPLC aims to improve the lives of newcomer parents, school-age children and families, particularly those of Somali and Eritrean origin, living in the Greater Toronto Area and Ontario. Our goal is their smooth integration, their well-being and their social and economic security."
+      },
+      {
+        "q": "How does EPLC support success at school?",
+        "a": "We offer parenting support, workshops and courses, and parent engagement resources. We help communication between home and school, offer technology training, and run programs during school breaks such as March Break and the summer holidays."
+      },
+      {
+        "q": "Is EPLC a not-for-profit organization?",
+        "a": "Yes. EPLC was registered as a not-for-profit organization in 2006. All revenues are used only to advance our objectives, and no one gains personally from them."
+      },
+      {
+        "q": "Can EPLC come with me to a meeting at my child’s school?",
+        "a": "Yes. Advocacy is at the heart of our work. Contact us before the meeting: we will help you prepare, explain the documents you receive and, where possible, attend with you."
+      },
+      {
+        "q": "Does EPLC offer services in other languages?",
+        "a": "Yes. Our team includes people who speak Arabic, Tigrinya and Tigre, and interpretation can be arranged at our events on request. This website is available in English, French, Arabic and Tigrinya."
+      },
+      {
+        "q": "Can I bring my children to a workshop?",
+        "a": "Our conferences and workshops have offered child minding on request. Tell us when you register and we will let you know what is available."
+      },
+      {
+        "q": "How can I get involved or volunteer?",
+        "a": "We welcome newcomers, youth and community members as volunteers. Call us or send us a message to hear about current opportunities."
+      },
+      {
+        "q": "How can I make a donation?",
+        "a": "You can send an Interac e-Transfer to eritreanparents@yahoo.ca. The Donate page explains how, step by step."
+      }
+    ],
+    "linksTitle": "Useful links for parents",
+    "links": [
+      {
+        "t": "Toronto District School Board",
+        "d": "Schools, registration and parent resources.",
+        "u": "https://www.tdsb.on.ca/"
+      },
+      {
+        "t": "People for Education",
+        "d": "Independent information about Ontario’s public schools.",
+        "u": "https://peopleforeducation.ca/"
+      },
+      {
+        "t": "Parent Education Network",
+        "d": "Support and training for parents.",
+        "u": "https://parenteducation.net/"
+      },
+      {
+        "t": "Ontario Ministry of Education",
+        "d": "Ontario’s education system and programs.",
+        "u": "https://www.ontario.ca/page/ministry-education"
+      }
+    ]
+  },
+  "donate": {
+    "title": "Donate",
+    "kicker": "Support our mission",
+    "lead": "Your gift helps newcomer families find their footing: workshops for parents, advocacy at school, and programs for children and youth.",
+    "howTitle": "Give by Interac e-Transfer",
+    "steps": [
+      {
+        "t": "Open your bank’s app or website",
+        "d": "Choose Interac e-Transfer (Send money)."
+      },
+      {
+        "t": "Send to our email",
+        "d": "Add EPLC as a recipient with the email below."
+      },
+      {
+        "t": "Add a message",
+        "d": "Write your name and, if you like, the program you want to support."
+      }
+    ],
+    "emailLabel": "e-Transfer email",
+    "mailCta": "Write to us about a donation",
+    "mailSubject": "Donation to EPLC",
+    "whereTitle": "Where your support goes",
+    "where": [
+      "Parenting workshops and the parents’ conference",
+      "Advocacy and support in school meetings",
+      "March Break, summer and after-school programs",
+      "Counselling, women’s and youth programs"
+    ],
+    "volunteerTitle": "Give your time",
+    "volunteerText": "Volunteers are the heart of EPLC. Students, parents and professionals: your skills can make a real difference.",
+    "volunteerCta": "Become a volunteer",
+    "volunteerSubject": "Volunteering with EPLC"
+  },
+  "contact": {
+    "title": "Contact us",
+    "kicker": "We are here to help",
+    "lead": "Call, write or visit us. We reply to every message as soon as we can.",
+    "formTitle": "Send us a message",
+    "formNote": "Your message opens in your email app, ready to send to EPLC.",
+    "name": "Your name",
+    "email": "Your email",
+    "phone": "Phone (optional)",
+    "subject": "Subject",
+    "message": "Your message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Thank you. Your message has been sent.",
+    "error": "Sorry, something went wrong. Please email us directly.",
+    "visitTitle": "Visit our office",
+    "visitText": "Our office gives access to many of our programs and resources in person. Please contact us ahead of time if you have any accessibility needs.",
+    "detailsTitle": "Our details"
+  },
+  "legal": {
+    "privacyTitle": "Privacy",
+    "privacyLead": "How the Eritrean Parents Liaison Council handles the information you share with us through this website.",
+    "privacy": [
+      "This website does not use advertising or tracking cookies, and it does not sell or share your personal information.",
+      "When you write to us, by email or with the contact form, we receive your name, contact details and message. We use them only to answer you and to provide the help you ask for.",
+      "Your language choice may be remembered on your own device so the site opens in your language next time. You can clear it at any time in your browser settings.",
+      "To ask about or correct the information we hold about you, write to eritreanparents@yahoo.ca."
+    ],
+    "accessibilityTitle": "Accessibility",
+    "accessibilityLead": "We want everyone to be able to use this website and take part in our programs.",
+    "accessibility": [
+      "This website is built to meet the Web Content Accessibility Guidelines (WCAG) 2.1, level AA: readable contrast, text alternatives for photos, keyboard navigation and support for screen readers.",
+      "The site is available in English, French, Arabic (written right to left) and Tigrinya. Our team also speaks Arabic, Tigrinya and Tigre.",
+      "If something on this site is hard to use, or if you need information in another format, please call (416) 669-9614 or write to eritreanparents@yahoo.ca. We will help."
+    ]
+  },
+  "footer": {
+    "tagline": "Empowering new beginnings.",
+    "about": "A not-for-profit organization supporting newcomer parents and their children in the Greater Toronto Area since 2006.",
+    "explore": "Explore",
+    "visit": "Visit us",
+    "donateCta": "Donate by e-Transfer"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved."
+  },
+  "dates": {
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "format": "{m} {d}, {y}"
+  }
+}

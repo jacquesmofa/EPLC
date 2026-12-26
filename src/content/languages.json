@@ -1,0 +1,8 @@
+{
+  "languages": [
+    { "code": "en", "name": "English", "short": "EN", "dir": "ltr", "welcome": "Welcome", "locale": "en-CA" },
+    { "code": "fr", "name": "Français", "short": "FR", "dir": "ltr", "welcome": "Bienvenue", "locale": "fr-CA" },
+    { "code": "ar", "name": "العربية", "short": "ع", "dir": "rtl", "welcome": "أهلاً وسهلاً", "locale": "ar" },
+    { "code": "ti", "name": "ትግርኛ", "short": "ትግ", "dir": "ltr", "welcome": "እንቋዕ ብደሓን መጻእኩም", "locale": "ti-ER", "mt": "ti" }
+  ]
+}
