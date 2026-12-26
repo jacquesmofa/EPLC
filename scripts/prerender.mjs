@@ -27,7 +27,7 @@ const org = {
   '@context': 'https://schema.org', '@type': 'NGO', '@id': `${SITE}/#org`,
   name: site.name, alternateName: ['EPLC'], url: `${SITE}/`, logo: `${SITE}/media/brand/eplc-logo-512.png`, image: abs(site.share),
   email: site.email, telephone: site.phone.tel, foundingDate: String(site.founded),
-  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, addressCountry: 'CA' },
+  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.postal, addressCountry: 'CA' },
   areaServed: ['Greater Toronto Area', 'Ontario'], knowsLanguage: ['en', 'fr', 'ar', 'ti', 'tig'],
   openingHoursSpecification: site.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days === 'weekdays' ? ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] : [h.days === 'saturday' ? 'Saturday' : 'Sunday'], opens: h.open, closes: h.close })),
 };

@@ -13,9 +13,10 @@
       "street": "3701 Chesswood Dr, Unit 316",
       "city": "North York",
       "region": "ON",
-      "country": "CA"
+      "country": "CA",
+      "postal": "M3J 2P6"
     },
-    "map": "https://www.google.com/maps/search/?api=1&query=3701+Chesswood+Dr+Unit+316+North+York+ON",
+    "map": "https://www.google.com/maps/search/?api=1&query=3701+Chesswood+Dr+Unit+316+North+York+ON+M3J+2P6",
     "hours": [
       {
         "days": "weekdays",

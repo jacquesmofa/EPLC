@@ -288,7 +288,7 @@ export function Contact() {
             <div className="rounded-[4px] bg-sand p-8" data-reveal>
               <h2 className="text-[2rem]">{t('contact.detailsTitle')}</h2>
               <ul className="mt-6 space-y-5">
-                <li className="flex gap-3.5"><Icon name="pin" className="mt-1 h-5 w-5 shrink-0 text-olive" /><div><p className="text-sm font-bold">{t('ui.address')}</p><p dir="ltr" className="text-start">{site.address.street}<br />{site.address.city}, {site.address.region}</p><a href={site.map} target="_blank" rel="noopener" className="mt-1 inline-block text-sm font-bold text-olive-deep underline">{t('ui.openMap')}</a></div></li>
+                <li className="flex gap-3.5"><Icon name="pin" className="mt-1 h-5 w-5 shrink-0 text-olive" /><div><p className="text-sm font-bold">{t('ui.address')}</p><p dir="ltr" className="text-start">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</p><a href={site.map} target="_blank" rel="noopener" className="mt-1 inline-block text-sm font-bold text-olive-deep underline">{t('ui.openMap')}</a></div></li>
                 <li className="flex gap-3.5"><Icon name="phone" className="mt-1 h-5 w-5 shrink-0 text-olive" /><div><p className="text-sm font-bold">{t('ui.phone')}</p><a href={`tel:${site.phone.tel}`} dir="ltr" className="text-[1.15rem] font-semibold hover:text-ember">{site.phone.display}</a></div></li>
                 <li className="flex gap-3.5"><Icon name="mail" className="mt-1 h-5 w-5 shrink-0 text-olive" /><div className="min-w-0"><p className="text-sm font-bold">{t('ui.email')}</p><a href={`mailto:${site.email}`} className="break-all text-[1.05rem] font-semibold hover:text-ember">{site.email}</a></div></li>
               </ul>

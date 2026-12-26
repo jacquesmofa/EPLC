@@ -5,7 +5,6 @@ Nothing on the site is a visible placeholder. These are the points that need the
 ## To confirm
 - **Phone number**: the site uses (416) 669-9614 (confirmed by Jacques). The earlier site showed (416) 999-9614 and the demo
   site (647) 548-7073; the 2014 poster used 416-809-8194.
-- **Postal code** of 3701 Chesswood Dr, Unit 316, North York: not shown anywhere yet (add it to site.json → address).
 - **Office hours** (Mon–Fri 9–5, Sat 11–5, Sun 9–3) come from the earlier sites: confirm they are still right.
 - **Translations**: French, Arabic and Tigrinya were written by hand for the launch. A native Tigrinya and Arabic speaker
   on EPLC's team should read them once (corrections are kept by the translation robot).

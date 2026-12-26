@@ -162,7 +162,7 @@ export function Footer() {
         <div className="lg:col-span-4">
           <h2 className="kicker !text-gold">{t('footer.visit')}</h2>
           <address className="mt-5 space-y-3 not-italic">
-            <a href={site.map} target="_blank" rel="noopener" className="flex gap-2.5 hover:text-white"><Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0 text-gold" /><span dir="ltr" className="text-start">{site.address.street}<br />{site.address.city}, {site.address.region}</span></a>
+            <a href={site.map} target="_blank" rel="noopener" className="flex gap-2.5 hover:text-white"><Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0 text-gold" /><span dir="ltr" className="text-start">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</span></a>
             <a href={`tel:${site.phone.tel}`} className="flex gap-2.5 hover:text-white"><Icon name="phone" className="h-5 w-5 shrink-0 text-gold" /><span dir="ltr">{site.phone.display}</span></a>
             <a href={`mailto:${site.email}`} className="flex gap-2.5 break-all hover:text-white"><Icon name="mail" className="h-5 w-5 shrink-0 text-gold" />{site.email}</a>
           </address>
