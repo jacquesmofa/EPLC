@@ -10,3 +10,6 @@ Plan (to do only when Jacques says go live):
    add the studio deploy workflow (`deploy.yml`, as in jacquesmofa/ACCAH): build → find the upload folder → FTPS upload →
    live check of every sitemap address.
 4. Check the live site in the built-in browser in all four languages and on a phone.
+
+## Done 26 Dec 2026
+All four steps done: public_html backed up (artifact server-backup-1), FTP account deploy@eritreanparentslc.ca (public_html only), secrets set by Jacques, first upload checked live: 48 pages answer 200, old addresses forward with 301, unknown pages 404.

@@ -26,5 +26,9 @@ EPLC's own (brand-dna.md).
 - Dates and times are written by src/lib/content.ts (not Intl), so server and browser match in every language.
 
 ## Publishing
-- Preview: GitHub Pages, https://jacquesmofa.github.io/EPLC/ (noindex), `.github/workflows/github-pages.yml`.
-- Live: EPLC's own HostGator hosting (cPanel user eritreanpare): see docs/DEPLOY.md. Not switched yet.
+- LIVE since 26 Dec 2026 at https://eritreanparentslc.ca (EPLC's own HostGator hosting, cPanel user eritreanpare,
+  folder /home2/eritreanpare/public_html). `.github/workflows/deploy.yml`: every save to main is built, the server
+  folder is backed up (Actions → run → artifact "server-backup-N", 90 days; zips left on the server), uploaded by FTPS
+  (account deploy@eritreanparentslc.ca, secrets FTP_SERVER / FTP_USERNAME / FTP_PASSWORD) and every sitemap page is checked.
+- The GitHub Pages preview was used before launch and is now unpublished.
+- public/static/js/main.96e29bc1.js: browsers still holding the old site's page get the new page once.
