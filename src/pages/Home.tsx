@@ -28,7 +28,7 @@ export default function Home() {
             <span className="kicker">{t('home.kicker')}</span>
             <span lang="ti" className="font-['Noto_Serif_Ethiopic'] text-[.95rem] text-soft">{LANGS.find((l) => l.code === 'ti')?.welcome}</span>
           </div>
-          <h1 className="mt-5 text-[3.1rem] leading-[.94] sm:text-7xl lg:text-[5.6rem] xl:text-[6rem]" data-reveal style={{ ['--d' as string]: '80ms' }}>
+          <h1 className="hero-title mt-5 text-[3.1rem] sm:text-7xl lg:text-[5.6rem] xl:text-[6rem]" data-reveal style={{ ['--d' as string]: '80ms' }}>
             {t('home.titleA')} <em className="text-olive">{t('home.titleB')}</em>
           </h1>
           <p className="mt-7 max-w-[38rem] text-lg text-muted sm:text-[1.2rem]" data-reveal style={{ ['--d' as string]: '160ms' }}>{t('home.lead')}</p>

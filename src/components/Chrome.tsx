@@ -70,7 +70,7 @@ export function Header() {
       <a href="#main" className="skip">{t('ui.skip')}</a>
       <div className="bg-cocoa text-[#efe6d6]">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
-          <p className="top-line hidden text-[.72rem] uppercase tracking-[.14em] sm:block">{t('top.line')}</p>
+          <p className="top-line hidden min-w-0 flex-1 truncate text-[.72rem] uppercase tracking-[.14em] sm:block">{t('top.line')}</p>
           <Languages className="-ms-2.5 sm:ms-0" />
         </div>
       </div>
@@ -79,7 +79,7 @@ export function Header() {
           <div className={`flex items-center justify-between gap-6 transition-[padding] duration-300 ${scrolled ? 'py-2.5' : 'py-4 lg:py-6'}`}>
             <Link to={to('/')} className="flex min-w-0 items-center gap-3.5" aria-label={`${site.name}, ${t('nav.home')}`}>
               <img src={site.logo} alt="" width={160} height={160} className={`shrink-0 transition-all duration-300 ${scrolled ? 'h-11 w-11' : 'h-12 w-12 lg:h-[3.9rem] lg:w-[3.9rem]'}`} />
-              <span className={`font-[Cormorant] font-bold leading-[.95] transition-all duration-300 ${scrolled ? 'text-[1.35rem] lg:text-[1.6rem]' : 'text-[1.15rem] sm:text-[1.6rem] lg:text-[2.35rem]'} whitespace-nowrap`} dir="ltr" lang="en">
+              <span className={`font-[Cormorant] font-bold leading-[.95] transition-all duration-300 ${scrolled ? 'text-[1.35rem] lg:text-[1.6rem]' : 'text-[1.15rem] sm:text-[1.6rem] lg:text-[1.9rem] xl:text-[2.35rem]'} whitespace-nowrap`} dir="ltr" lang="en">
                 Eritrean Parents<br /><em className="font-semibold text-olive">Liaison Council</em>
               </span>
             </Link>
@@ -87,7 +87,7 @@ export function Header() {
               {NAV.map((n) => n.children ? (
                 <div key={n.key} className="relative" onMouseEnter={() => setDrop(true)} onMouseLeave={() => setDrop(false)}>
                   <button type="button" aria-expanded={drop} aria-controls="menu-about" onClick={() => setDrop((d) => !d)}
-                    className={`flex items-center gap-1 rounded-full px-3 py-2 text-[.95rem] font-semibold hover:text-ember ${active(n) ? 'text-ember' : ''}`}>
+                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[.9rem] font-semibold hover:text-ember xl:px-3 xl:text-[.95rem] ${active(n) ? 'text-ember' : ''}`}>
                     {t(n.key)}<Icon name="down" className={`h-3.5 w-3.5 transition ${drop ? 'rotate-180' : ''}`} />
                   </button>
                   <div id="menu-about" hidden={!drop} className="absolute start-0 top-full z-10 pt-2">
@@ -99,9 +99,9 @@ export function Header() {
                   </div>
                 </div>
               ) : (
-                <NavLink key={n.key} to={to(n.to)} className={() => `rounded-full px-3 py-2 text-[.95rem] font-semibold hover:text-ember ${active(n) ? 'text-ember' : ''}`}>{t(n.key)}</NavLink>
+                <NavLink key={n.key} to={to(n.to)} className={() => `whitespace-nowrap rounded-full px-2 py-2 text-[.9rem] font-semibold hover:text-ember xl:px-3 xl:text-[.95rem] ${active(n) ? 'text-ember' : ''}`}>{t(n.key)}</NavLink>
               ))}
-              <Link to={to('/donate')} className="btn btn-ember ms-3 !px-6 !py-3">{t('nav.donate')}</Link>
+              <Link to={to('/donate')} className="btn btn-ember ms-2 whitespace-nowrap !px-5 !py-3 xl:ms-3 xl:!px-6">{t('nav.donate')}</Link>
             </nav>
             <div className="flex items-center gap-2 lg:hidden">
               <Link to={to('/donate')} className="btn btn-ember !px-4 !py-2.5 !text-[.85rem] max-[380px]:!hidden">{t('nav.donate')}</Link>

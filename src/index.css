@@ -93,6 +93,11 @@ img { max-width: 100%; display: block; }
   [dir='rtl'] .flip { transform: scaleX(-1); }
 }
 
+/* Home headline: tight in Latin type, room for Arabic and Ge'ez letters. */
+.hero-title { line-height: .94; }
+html[lang^='ar'] .hero-title { line-height: 1.32; }
+html[lang^='ti'] .hero-title { line-height: 1.18; }
+
 /* Gentle reveal on scroll (only when JavaScript runs; content is visible without it). */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease-soft), transform .8s var(--ease-soft); transition-delay: var(--d, 0ms); }
 .js [data-reveal='zoom'] { transform: scale(.96); }
