@@ -32,3 +32,19 @@ EPLC's own (brand-dna.md).
   (account deploy@eritreanparentslc.ca, secrets FTP_SERVER / FTP_USERNAME / FTP_PASSWORD) and every sitemap page is checked.
 - The GitHub Pages preview was used before launch and is now unpublished.
 - public/static/js/main.96e29bc1.js: browsers still holding the old site's page get the new page once.
+
+## Launch checklist (26 Dec 2026)
+- Icons: favicon.ico (16/32/48: the logo's family figure in its ring), favicon-32/96.png, apple-touch-icon.png (180),
+  icon-192/512 + maskable 192/512, site.webmanifest (name, colours, icons).
+- Share previews: public/social/<lang>/<page>.jpg (1200 × 630, made by `node scripts/share-cards.mjs`; run it again
+  after changing a page title or photo). Every page has og:* (image size/type/alt, locale + alternates) and twitter:* tags.
+- Search: titles "<page> | <organization>" in each language, hand-written descriptions (meta.* in the language files),
+  canonical + hreflang (+ x-default), robots meta max-image-preview:large, sitemap with lastmod, languages and images,
+  robots.txt. Google data: NGO + WebSite (home), BreadcrumbList, FAQPage, Event (archive), Person list (board),
+  ImageGallery, ContactPage, DonateAction.
+- IndexNow (Bing, Yandex, Seznam, Naver): deploy.yml sends every sitemap address after each upload (key file in public/).
+- Server (public/.htaccess): https + no www, clean addresses, old and common addresses forwarded, zip/backup files and
+  WordPress paths blocked, gzip, caching, security headers (CSP, HSTS, nosniff, referrer, frame, permissions).
+  .well-known/security.txt.
+- Checks: axe-core WCAG 2.1 AA on all 48 pages at 1440 and 390 px: 0 issues. Lighthouse: 98–100 in every category.
+- Print styles: pages print as clean black text on white.

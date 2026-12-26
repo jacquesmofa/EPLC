@@ -142,9 +142,9 @@ export function JoinBand() {
           {[[26, 138, -35], [16, 104, -10], [24, 70, 20], [44, 42, 45]].map(([x, y, r], i) => <ellipse key={i} cx={x} cy={y} rx="6" ry="15" transform={`rotate(${r} ${x} ${y})`} fill="#d7a84a" />)}
         </svg>
         <div className="relative max-w-3xl">
-          <p className="kicker !text-gold">{t('home.joinKicker')}</p>
+          <p className="kicker kicker-dark">{t('home.joinKicker')}</p>
           <h2 className="mt-3 text-4xl sm:text-5xl lg:text-6xl">{t('home.joinTitleA')} <em>{t('home.joinTitleB')}</em></h2>
-          <p className="mt-5 max-w-2xl text-lg text-[#f1ead9]">{t('home.joinText')}</p>
+          <p className="mt-5 max-w-2xl text-lg text-[#f7f2e7]">{t('home.joinText')}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to={to('/donate')} className="btn btn-gold"><Icon name="heart" className="h-4 w-4" />{t('home.joinDonate')}</Link>
             <Link to={to('/contact')} className="btn border-[1.5px] border-[#fbf7ee] text-[#fbf7ee] hover:bg-[#fbf7ee] hover:text-olive-deep">{t('home.joinVolunteer')}<Icon name="arrow" className="flip h-4 w-4" /></Link>

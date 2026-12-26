@@ -12,8 +12,7 @@ as too colourful and childish.
 
 ## Design system
 - Palette (src/index.css @theme): sage olive `#557245` (dominant, buttons, bands) · olive deep `#3f5733` (hover, links) ·
-  leaf `#6e8b4e` (wreath) · terracotta `#b85234` (numbers, kickers, Donate) · wheat gold `#d7a84a` (accents on dark, rules
-  `#c9a04a`) · cocoa `#6b5242` (top strip, footer; rules `#8a6e58`) · parchment `#f6f0e4` (page) · paper `#fbf7ee` · sand
+  leaf `#6e8b4e` (wreath) · terracotta `#a9482c` (darkened 26 Dec for AA contrast) (numbers, kickers, Donate) · wheat gold `#d7a84a` (rules `#c9a04a`; text on cocoa `#f2d48f`; kickers on green are cream with a gold dash) · cocoa `#6b5242` (top strip, footer; rules `#8a6e58`) · parchment `#f6f0e4` (page) · paper `#fbf7ee` · sand
   `#efe5d2` (quiet sections) · ink `#2b231c` · muted text `#5c5044`.
 - Type: Cormorant (display, italic accents in olive) + Schibsted Grotesk (text). Arabic: Amiri + Noto Kufi Arabic.
   Tigrinya: Noto Serif Ethiopic. The wordmark "Eritrean Parents / Liaison Council" is always Cormorant, in every language.

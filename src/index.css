@@ -9,10 +9,11 @@
   --color-olive: #557245;
   --color-olive-deep: #3f5733;
   --color-leaf: #6e8b4e;
-  --color-ember: #b85234;
-  --color-ember-deep: #9c4329;
+  --color-ember: #a9482c;
+  --color-ember-deep: #8f3d25;
   --color-gold: #d7a84a;
   --color-gold-line: #c9a04a;
+  --color-gold-soft: #f2d48f;
   --color-cocoa: #6b5242;
   --color-cocoa-rule: #8a6e58;
   --color-parchment: #f6f0e4;
@@ -65,6 +66,10 @@ img { max-width: 100%; display: block; }
 
   .kicker { font-family: var(--font-text); font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--color-ember); }
   html[lang^='ar'] .kicker, html[lang^='ti'] .kicker { letter-spacing: 0; font-size: .9rem; font-weight: 700; }
+
+  /* Kicker on the green or brown bands: cream letters with a short gold rule (gold letters would be too faint there). */
+  .kicker-dark { color: #fbf7ee !important; display: inline-flex; align-items: center; gap: .6rem; }
+  .kicker-dark::before { content: ''; width: 1.6rem; height: 2px; background: var(--color-gold); flex: none; }
 
   .rule-double { border-top: 3px solid var(--color-ink); position: relative; }
   .rule-double::after { content: ''; position: absolute; inset-inline: 0; top: 3px; border-top: 1px solid var(--color-gold-line); }
@@ -146,3 +151,13 @@ html[lang^='ar'] .top-line, html[lang^='ti'] .top-line { letter-spacing: 0; text
 @layer base { input, textarea, select { font: inherit; } }
 @layer components { .field { width: 100%; border: 1px solid #cdbd9f; background: var(--color-paper); border-radius: .75rem; padding: .85rem 1rem; color: var(--color-ink); }
 .field:focus { outline: 3px solid rgb(85 114 69 / .35); border-color: var(--color-olive); } }
+
+/* Printing a page (e.g. the FAQ or the event list): just the content, in black on white. */
+@media print {
+  .skip, .progress, header, #phone-menu, footer nav, .logo-rows, [aria-controls='phone-menu'] { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .bg-olive, .bg-sand, .bg-cocoa, .bg-paper { background: #fff !important; color: #000 !important; }
+  .js [data-reveal], .js .wreath .wreath-leaf, .js .wreath .wreath-stem { opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
+  a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 9pt; }
+  section, article, figure { break-inside: avoid; }
+}

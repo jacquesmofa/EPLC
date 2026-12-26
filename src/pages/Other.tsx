@@ -52,15 +52,15 @@ export function Programs() {
       <section className="bg-olive py-20 text-[#fbf7ee] lg:py-24">
         <div className="wrap">
           <div className="max-w-3xl" data-reveal>
-            <p className="kicker !text-gold">{t('programs.prioritiesKicker')}</p>
+            <p className="kicker kicker-dark">{t('programs.prioritiesKicker')}</p>
             <h2 className="mt-3 text-[2.4rem] sm:text-5xl">{t('programs.prioritiesTitle')}</h2>
-            <p className="mt-4 text-lg text-[#f1ead9]">{t('programs.prioritiesLead')}</p>
+            <p className="mt-4 text-lg text-[#f7f2e7]">{t('programs.prioritiesLead')}</p>
           </div>
           <ul className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {priorities.map((p, i) => (
               <li key={p} className="border-t border-[#fbf7ee]/30 py-6" data-reveal style={{ ['--d' as string]: `${(i % 3) * 70}ms` }}>
                 <h3 className="flex items-baseline gap-3 text-[1.6rem] font-bold"><span className="text-[1rem] text-gold">◆</span>{t(`priorities.${p}.t`)}</h3>
-                <p className="mt-2 text-[#efe7d6]">{t(`priorities.${p}.d`)}</p>
+                <p className="mt-2 text-[#f7f2e7]">{t(`priorities.${p}.d`)}</p>
               </li>
             ))}
           </ul>
@@ -82,7 +82,7 @@ export function Events() {
       <section className="wrap pb-16">
         <div className="rule-double" />
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-[4px] bg-olive p-8 text-[#fbf7ee] sm:p-10" data-reveal>
-          <div className="max-w-2xl"><p className="kicker !text-gold">{t('events.nextTitle')}</p><p className="display mt-3 text-[1.6rem] leading-snug">{t('events.nextText')}</p></div>
+          <div className="max-w-2xl"><p className="kicker kicker-dark">{t('events.nextTitle')}</p><p className="display mt-3 text-[1.6rem] leading-snug">{t('events.nextText')}</p></div>
           <a href={`mailto:${site.email}?subject=${encodeURIComponent('EPLC events')}`} className="btn btn-gold"><Icon name="calendar" className="h-4 w-4" />{t('events.nextCta')}</a>
         </div>
       </section>
@@ -139,7 +139,7 @@ export function Gallery() {
           {list.map((g, i) => (
             <button key={g.id} type="button" onClick={() => setView(i)} className="photo-hover group relative mb-3 block w-full break-inside-avoid rounded-[4px] lg:mb-4" aria-label={`${t('ui.zoom')}: ${t(`gallery.alt.${g.id}`)}`}>
               <Photo src={photoUrl(g.id)} alt={t(`gallery.alt.${g.id}`)} sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw" className={`w-full object-cover ${i % 5 === 1 ? 'aspect-[3/4]' : i % 5 === 3 ? 'aspect-square' : 'aspect-[4/3]'}`} />
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2b231c]/75 to-transparent p-3 pt-10 text-start text-[.8rem] text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">{t(`gallery.alt.${g.id}`)}</span>
+              <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2b231c]/75 to-transparent p-3 pt-10 text-start text-[.8rem] text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">{t(`gallery.alt.${g.id}`)}</span>
             </button>
           ))}
         </div>
@@ -295,8 +295,8 @@ export function Contact() {
             </div>
             <div className="rounded-[4px] bg-olive p-8 text-[#fbf7ee]" data-reveal>
               <h2 className="text-[2rem]">{t('contact.visitTitle')}</h2>
-              <p className="mt-3 text-[#f1ead9]">{t('contact.visitText')}</p>
-              <h3 className="mt-6 font-[family-name:var(--font-text)] text-sm font-bold text-gold">{t('ui.hours')}</h3>
+              <p className="mt-3 text-[#f7f2e7]">{t('contact.visitText')}</p>
+              <h3 className="mt-6 font-[family-name:var(--font-text)] text-sm font-bold text-[#fbf7ee] underline decoration-gold decoration-2 underline-offset-4">{t('ui.hours')}</h3>
               <dl className="mt-2 space-y-1.5">{site.hours.map((h) => <div key={h.days} className="flex justify-between gap-4 border-b border-white/15 pb-1.5"><dt>{t(`days.${h.days}`)}</dt><dd dir="ltr">{timeText(h.open, lang)} – {timeText(h.close, lang)}</dd></div>)}</dl>
             </div>
           </aside>

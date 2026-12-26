@@ -1,0 +1,4 @@
+Contact: mailto:eritreanparents@yahoo.ca
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: en, fr, ar, ti
+Canonical: https://eritreanparentslc.ca/.well-known/security.txt

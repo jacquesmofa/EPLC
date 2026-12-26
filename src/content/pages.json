@@ -1,0 +1,91 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "slug": "home",
+      "title": "home.metaTitle",
+      "card": "home.kicker",
+      "desc": "home.metaDesc",
+      "image": "youth-on-stage"
+    },
+    {
+      "path": "/about",
+      "slug": "about",
+      "title": "about.title",
+      "desc": "about.lead",
+      "image": "families-and-children"
+    },
+    {
+      "path": "/board",
+      "slug": "board",
+      "title": "board.title",
+      "desc": "board.lead",
+      "image": "recognition",
+      "parent": "/about"
+    },
+    {
+      "path": "/partners",
+      "slug": "partners",
+      "title": "partners.title",
+      "desc": "partners.lead",
+      "image": "certificate-ceremony",
+      "parent": "/about"
+    },
+    {
+      "path": "/programs",
+      "slug": "programs",
+      "title": "programs.title",
+      "desc": "programs.lead",
+      "image": "library-workshop"
+    },
+    {
+      "path": "/events",
+      "slug": "events",
+      "title": "events.title",
+      "desc": "events.lead",
+      "image": "conference-hall"
+    },
+    {
+      "path": "/gallery",
+      "slug": "gallery",
+      "title": "gallery.title",
+      "desc": "gallery.lead",
+      "image": "youth-certificates"
+    },
+    {
+      "path": "/faq",
+      "slug": "faq",
+      "title": "faq.title",
+      "desc": "faq.lead",
+      "image": "parent-conversation"
+    },
+    {
+      "path": "/donate",
+      "slug": "donate",
+      "title": "donate.title",
+      "desc": "donate.lead",
+      "image": "friends-smiling"
+    },
+    {
+      "path": "/contact",
+      "slug": "contact",
+      "title": "contact.title",
+      "desc": "contact.lead",
+      "image": "warm-welcome"
+    },
+    {
+      "path": "/privacy",
+      "slug": "privacy",
+      "title": "legal.privacyTitle",
+      "desc": "legal.privacyLead",
+      "image": "coffee-and-talk"
+    },
+    {
+      "path": "/accessibility",
+      "slug": "accessibility",
+      "title": "legal.accessibilityTitle",
+      "desc": "legal.accessibilityLead",
+      "image": "computer-lab-session"
+    }
+  ]
+}

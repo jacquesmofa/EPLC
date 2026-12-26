@@ -124,3 +124,11 @@ jobs:
             echo "Not visible yet, retrying in 10s ($i/8)"; sleep 10
           done
           echo "::warning::Uploaded, but $SITE_URL does not show the new build yet."
+
+      - name: Tell Bing, Yandex and other search engines about the pages (IndexNow)
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          KEY=1676cc4668230cb9662f72e5d507d680
+          BODY=$(grep -o '<loc>[^<]*</loc>' dist/sitemap.xml | sed 's#<loc>##;s#</loc>##' | jq -R . | jq -s -c --arg k "$KEY" '{host:"eritreanparentslc.ca",key:$k,keyLocation:("https://eritreanparentslc.ca/"+$k+".txt"),urlList:.}')
+          C=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY")
+          echo "IndexNow answered $C (200 or 202 = received)" | tee -a "$GITHUB_STEP_SUMMARY"

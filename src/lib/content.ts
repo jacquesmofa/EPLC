@@ -1,4 +1,5 @@
 import raw from '../content/site.json';
+import pagesRaw from '../content/pages.json';
 import { deepBase } from './base';
 
 const data = deepBase(raw);
@@ -10,31 +11,16 @@ export const photoUrl = (id: string) => `${data.site.share.replace(/[^/]+\.webp$
 export const isHidden = (_path: string) => false;
 
 /**
- * Every page: English address + the keys of its title and description in the language files
- * (looked up in the visitor's language; English is the fallback).
+ * Every page (src/content/pages.json): English address, title key, share-card slug and photo.
+ * Titles read "<page> | <organization name in the visitor's language>"; descriptions come from meta.<slug>.
  */
-export type PageDef = { path: string; title: string; desc: string; image?: string; kind?: string; parent?: string };
-const ORG = 'EPLC';
-export const PAGES: PageDef[] = [
-  { path: '/', title: 'home.metaTitle', desc: 'home.metaDesc', image: site.share },
-  { path: '/about', title: 'about.title', desc: 'about.lead', image: photos.about },
-  { path: '/board', title: 'board.title', desc: 'board.lead', image: photos.board, parent: '/about' },
-  { path: '/partners', title: 'partners.title', desc: 'partners.lead', image: photos.partners, parent: '/about' },
-  { path: '/programs', title: 'programs.title', desc: 'programs.lead', image: photos.programs },
-  { path: '/events', title: 'events.title', desc: 'events.lead', image: photos.events },
-  { path: '/gallery', title: 'gallery.title', desc: 'gallery.lead', image: photos.gallery },
-  { path: '/faq', title: 'faq.title', desc: 'faq.lead', image: photos.faq },
-  { path: '/donate', title: 'donate.title', desc: 'donate.lead', image: photos.donate },
-  { path: '/contact', title: 'contact.title', desc: 'contact.lead', image: photos.contact },
-  { path: '/privacy', title: 'legal.privacyTitle', desc: 'legal.privacyLead' },
-  { path: '/accessibility', title: 'legal.accessibilityTitle', desc: 'legal.accessibilityLead' },
-];
+export type PageDef = { path: string; slug: string; title: string; desc: string; image?: string; parent?: string; card?: string };
+export const PAGES: PageDef[] = pagesRaw.pages;
 export const pageFor = (base: string): PageDef | undefined => PAGES.find((x) => x.path === base);
-export const titleOf = (t: (k: string) => string, p?: PageDef) => (p ? (p.path === '/' ? t(p.title) : `${t(p.title)} | ${ORG}`) : `404 | ${ORG}`);
-export const descOf = (t: (k: string) => string, p?: PageDef) => {
-  const d = p ? t(p.desc) : '';
-  return d.length > 160 ? d.slice(0, 157).replace(/\s+\S*$/, '') + '…' : d;
-};
+export const titleOf = (t: (k: string) => string, p?: PageDef) => (p ? (p.path === '/' ? t(p.title) : `${t(p.title)} | ${t('meta.org')}`) : `404 | ${t('meta.org')}`);
+export const descOf = (t: (k: string) => string, p?: PageDef) => (p ? t(`meta.${p.slug}`) : '');
+/** The share picture of a page, made by scripts/share-cards.mjs (1200 × 630 JPG, one per page and language). */
+export const shareCard = (p: PageDef | undefined, lang: string) => `/social/${lang}/${p?.slug ?? 'home'}.jpg`;
 
 /** Numbers, dates and times written the same way on the server and in every browser (no Intl differences). */
 export const yearText = (y: number, _locale?: string) => String(y);

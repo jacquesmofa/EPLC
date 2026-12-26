@@ -37,7 +37,7 @@ export function About() {
         <div className="wrap grid gap-10 py-20 md:grid-cols-3 lg:py-24">
           {(['vision', 'mission', 'tagline'] as const).map((k, i) => (
             <div key={k} className="border-t border-[#fbf7ee]/40 pt-5" data-reveal style={{ ['--d' as string]: `${i * 90}ms` }}>
-              <p className="kicker !text-gold">{t(`about.${k}Kicker`)}</p>
+              <p className="kicker kicker-dark">{t(`about.${k}Kicker`)}</p>
               <p className={`display mt-4 leading-snug ${k === 'mission' ? 'text-[1.55rem]' : 'text-[1.9rem]'}`}>{k !== 'mission' ? <em>{t(`about.${k}`)}</em> : t(`about.${k}`)}</p>
             </div>
           ))}
@@ -91,7 +91,7 @@ export function About() {
         <ol className="mt-10 grid gap-x-10 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
           {strategic.map((s, i) => (
             <li key={s} className="flex gap-4 border-t border-line py-4" data-reveal>
-              <span className="display text-[1.3rem] font-semibold text-gold-line">{String(i + 1).padStart(2, '0')}</span><span>{s}</span>
+              <span className="display text-[1.3rem] font-semibold text-ember">{String(i + 1).padStart(2, '0')}</span><span>{s}</span>
             </li>
           ))}
         </ol>

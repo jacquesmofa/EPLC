@@ -68,12 +68,12 @@ export function Header() {
   return (
     <>
       <a href="#main" className="skip">{t('ui.skip')}</a>
-      <div className="bg-cocoa text-[#efe6d6]">
+      <aside aria-label={t('ui.language')} className="bg-cocoa text-[#efe6d6]">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
           <p className="top-line hidden min-w-0 flex-1 truncate text-[.72rem] uppercase tracking-[.14em] sm:block">{t('top.line')}</p>
           <Languages className="-ms-2.5 sm:ms-0" />
         </div>
-      </div>
+      </aside>
       <header ref={bar} className={`sticky top-0 z-50 bg-parchment/95 transition-shadow ${scrolled || open ? 'shadow-[0_8px_24px_-18px_rgb(43_35_28/.5)]' : ''}`}>
         <div className="wrap">
           <div className={`flex items-center justify-between gap-6 transition-[padding] duration-300 ${scrolled ? 'py-2.5' : 'py-4 lg:py-6'}`}>
@@ -147,20 +147,20 @@ export function Footer() {
         <div className="lg:col-span-5">
           <div className="flex items-center gap-3.5">
             <img src={site.logo} alt="" width={160} height={160} className="h-14 w-14 rounded-full bg-white p-0.5" />
-            <p className="font-[Cormorant] text-[1.7rem] font-bold leading-[.95] text-white" dir="ltr" lang="en">Eritrean Parents<br /><em className="font-semibold text-gold">Liaison Council</em></p>
+            <p className="font-[Cormorant] text-[1.7rem] font-bold leading-[.95] text-white" dir="ltr" lang="en">Eritrean Parents<br /><em className="font-semibold text-gold-soft">Liaison Council</em></p>
           </div>
           <p className="display mt-8 text-[2.2rem] text-white">{t('footer.tagline')}</p>
           <p className="mt-3 max-w-md">{t('footer.about')}</p>
           <Link to={to('/donate')} className="btn btn-gold mt-7">{t('footer.donateCta')}</Link>
         </div>
         <div className="lg:col-span-3">
-          <h2 className="kicker !text-gold">{t('footer.explore')}</h2>
+          <h2 className="kicker !text-gold-soft">{t('footer.explore')}</h2>
           <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 lg:grid-cols-1">
             {links.map(([p, k]) => <li key={p}><Link to={to(p)} className="hover:text-white hover:underline">{t(k)}</Link></li>)}
           </ul>
         </div>
         <div className="lg:col-span-4">
-          <h2 className="kicker !text-gold">{t('footer.visit')}</h2>
+          <h2 className="kicker !text-gold-soft">{t('footer.visit')}</h2>
           <address className="mt-5 space-y-3 not-italic">
             <a href={site.map} target="_blank" rel="noopener" className="flex gap-2.5 hover:text-white"><Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0 text-gold" /><span dir="ltr" className="text-start">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</span></a>
             <a href={`tel:${site.phone.tel}`} className="flex gap-2.5 hover:text-white"><Icon name="phone" className="h-5 w-5 shrink-0 text-gold" /><span dir="ltr">{site.phone.display}</span></a>

@@ -17,6 +17,17 @@ Options -Indexes -MultiViews
   RewriteRule ^affiliates/?$ /partners [R=301,L]
   RewriteRule ^services/?$ /programs [R=301,L]
   RewriteRule ^events-cal/?$ /events [R=301,L]
+  # Usual addresses people type or old links use
+  RewriteRule ^(about-us|who-we-are|our-story)/?$ /about [R=301,L]
+  RewriteRule ^(contact-us|contacts)/?$ /contact [R=301,L]
+  RewriteRule ^(our-services|our-programs|programmes)/?$ /programs [R=301,L]
+  RewriteRule ^(board|directors|our-board|team)/$ /board [R=301,L]
+  RewriteRule ^(donation|donations|give|support-us)/?$ /donate [R=301,L]
+  RewriteRule ^(photos|gallery-2|media)/?$ /gallery [R=301,L]
+  RewriteRule ^(faqs|questions)/?$ /faq [R=301,L]
+  RewriteRule ^(index\.php|index\.htm)$ / [R=301,L]
+  RewriteRule ^(en)/?$ / [R=301,L]
+  RewriteRule ^en/(.+)$ /$1 [R=301,L]
 
   # Always use https, without www
   RewriteCond %{HTTPS} !=on
@@ -52,7 +63,27 @@ Options -Indexes -MultiViews
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
 </IfModule>
 
+# Old WordPress / backup files left in the folder are never served
+<FilesMatch "\.(zip|sql|bak|log|env|ini|sh)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php)
+
+AddType application/manifest+json .webmanifest
+AddDefaultCharset utf-8
+AddCharset utf-8 .html .css .js .json .webmanifest .txt .xml
+
 <IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self' https://api.web3forms.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self' mailto: https://api.web3forms.com; object-src 'none'; upgrade-insecure-requests"
+  <FilesMatch "\.(jpg|webmanifest)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
   <FilesMatch "\.(webp|png|jpe?g|ico|svg)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
