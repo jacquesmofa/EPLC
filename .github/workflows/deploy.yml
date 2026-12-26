@@ -1,0 +1,126 @@
+name: Publish on eritreanparentslc.ca (HostGator)
+
+# How it works (plain words):
+# - Every change saved to main is built. If the build fails, nothing is uploaded.
+# - Before uploading, a copy of what is on the server is saved as a download in the run ("server-backup").
+# - The site (folder dist/) is uploaded by FTPS into public_html, then the workflow opens
+#   https://eritreanparentslc.ca and checks the new version and every page of the sitemap.
+# - "Run workflow" (Actions tab) publishes again by hand.
+# Settings (GitHub > Settings > Secrets and variables > Actions):
+#   Secrets   FTP_SERVER = ftp.eritreanparentslc.ca (host only), FTP_USERNAME, FTP_PASSWORD
+#   Variables (optional) FTP_SERVER_DIR (folder on the server; found automatically), FTP_PROTOCOL = ftp only if ftps fails.
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Website robot (translations)']
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-live
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://eritreanparentslc.ca
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build (48 pages in 4 languages, sitemap)
+        run: npm run build
+
+      - name: Check FTP settings
+        id: secrets
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$S" ] || [ -z "$U" ] || [ -z "$P" ]; then
+            echo "::warning::FTP secrets are not set: the build passed but nothing was uploaded."
+            echo "ok=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          case "$S" in *://*|*/*|*" "*) echo "::error::FTP_SERVER must be only the host name (ftp.eritreanparentslc.ca)"; exit 1;; esac
+          getent hosts "$S" >/dev/null || { echo "::error::FTP_SERVER is not a real server name (${#S} characters)."; exit 1; }
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - name: Find the site's folder and back it up
+        id: dir
+        if: steps.secrets.outputs.ok == 'true'
+        env:
+          S: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+          OVERRIDE: ${{ vars.FTP_SERVER_DIR }}
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null 2>&1
+          L="set ftp:ssl-force true; set ssl:check-hostname no; set net:max-retries 2; set net:timeout 25; open -u \"$U\",\"$P\" \"$S\""
+          set +e
+          LIST=$(lftp -c "$L; cls -1a" 2>&1); RC=$?
+          set -e
+          if [ $RC -ne 0 ]; then echo "::error::Could not log in to FTP with these secrets: $(echo "$LIST" | tail -2)"; exit 1; fi
+          echo "The FTP account opens on: $(echo "$LIST" | sed 's#/$##' | grep -v '^\.\{1,2\}$' | sort | tr '\n' ' ' | cut -c1-400)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -n "$OVERRIDE" ]; then D="$OVERRIDE"
+          elif echo "$LIST" | sed 's#/$##' | grep -qxE 'index.html|cgi-bin|\.well-known'; then D="./"
+          elif echo "$LIST" | sed 's#/$##' | grep -qx public_html; then D="/public_html/"
+          else echo "::error::Could not recognise the website folder. Set the variable FTP_SERVER_DIR."; exit 1; fi
+          echo "dir=$D" >> "$GITHUB_OUTPUT"; echo "Uploading into: $D" | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p server-backup
+          lftp -c "$L; mirror --verbose=0 --exclude-glob *.zip --exclude-glob cgi-bin/ \"$D\" server-backup" || echo "::warning::Backup incomplete"
+          echo "Backed up $(find server-backup -type f | wc -l) files (zips left on the server)." | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the backup
+        if: steps.secrets.outputs.ok == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-backup-${{ github.run_number }}
+          path: server-backup
+          include-hidden-files: true
+          retention-days: 90
+
+      - name: Upload to HostGator
+        if: steps.secrets.outputs.ok == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          security: loose
+          local-dir: ./dist/
+          server-dir: ${{ steps.dir.outputs.dir }}
+          timeout: 120000
+          exclude: |
+            **/*.map
+            **/.gitkeep
+
+      - name: Check the new version is live
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          ASSET=$(grep -o 'assets/index-[^"]*\.js' dist/index.html | head -1)
+          for i in 1 2 3 4 5 6 7 8; do
+            if curl -fsSL -H 'Cache-Control: no-cache' "$SITE_URL/?v=${GITHUB_SHA::7}" | grep -q "$ASSET"; then
+              echo "Live check passed: $SITE_URL serves this build ($ASSET)" | tee -a "$GITHUB_STEP_SUMMARY"
+              BAD=0
+              for p in $(grep -o '<loc>[^<]*</loc>' dist/sitemap.xml | sed 's#<loc>##;s#</loc>##'); do
+                C=$(curl -s -o /dev/null -w '%{http_code}' "$p"); echo "$C  $p" | tee -a "$GITHUB_STEP_SUMMARY"; [ "$C" = 200 ] || BAD=$((BAD+1))
+              done
+              for p in /board-of-directors/ /affiliates/ /services/ /nothing-here; do echo "$(curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}' "$SITE_URL$p")  $p" | tee -a "$GITHUB_STEP_SUMMARY"; done
+              [ $BAD = 0 ] || echo "::warning::$BAD pages did not answer 200"
+              exit 0
+            fi
+            echo "Not visible yet, retrying in 10s ($i/8)"; sleep 10
+          done
+          echo "::warning::Uploaded, but $SITE_URL does not show the new build yet."
