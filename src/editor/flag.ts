@@ -1,6 +1,6 @@
 /**
  * Switch for a future visual editor (off on the public site). Texts and photos pass through unchanged.
- * The WORI/Dar Wadai visual editor can be added later: it replaces this file with the full version.
+ * The studio visual editor can be added later: it replaces this file with the full version.
  */
 import { useSyncExternalStore } from 'react';
 

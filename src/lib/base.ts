@@ -1,6 +1,6 @@
 /**
- * Where the site lives: "" on its own domain (darwadaiorganization.ca), "/Dar_Wadai_Organization" on the GitHub Pages
- * preview (built with BASE_PATH=/Dar_Wadai_Organization/). Every local address (/media/..., /about) gets this prefix.
+ * Where the site lives: "" on its own domain (eritreanparentslc.ca), "/EPLC" on the GitHub Pages preview
+ * (built with BASE_PATH=/EPLC/). Every local address (/media/..., /about) gets this prefix.
  */
 export const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 export const withBase = (p: string): string => (BASE && p.startsWith('/') && !p.startsWith('//') && !p.startsWith(BASE + '/') ? BASE + p : p);
