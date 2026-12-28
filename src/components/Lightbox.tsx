@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../lib/i18n';
 import Icon from './Icon';
 
-export type Shot = { src: string; alt: string };
+/** `alt` is for screen readers only; `title` is the album or event name shown under the picture. */
+export type Shot = { src: string; alt: string; title?: string };
 
-/** Full-screen photo viewer: swipe, arrow keys, Escape, counter and caption. */
+/** Full-screen photo viewer: swipe, arrow keys, Escape, counter; the album title, never a label per photo. */
 export default function Lightbox({ shots, index, onClose, onIndex }: { shots: Shot[]; index: number; onClose: () => void; onIndex: (i: number) => void }) {
   const { t, isRtl } = useLang();
   const shot = shots[index];
@@ -49,7 +50,8 @@ export default function Lightbox({ shots, index, onClose, onIndex }: { shots: Sh
         <button type="button" onClick={() => go(-1)} className="absolute start-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-white/25 sm:grid" aria-label={t('ui.prev')}><Icon name="left" className="flip" /></button>
         <button type="button" onClick={() => go(1)} className="absolute end-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-white/25 sm:grid" aria-label={t('ui.next')}><Icon name="right" className="flip" /></button>
       </div>
-      <p className="px-6 pb-3 pt-3 text-center text-[.95rem] text-white/85">{shot.alt}</p>
+      {/* No label per photo: the album or section title says what the pictures are about. */}
+      <p className="px-6 pb-3 pt-3 text-center text-[.95rem] text-white/85">{shot.title}</p>
       <div className="flex justify-center gap-1.5 overflow-x-auto px-4 pb-5">
         {shots.map((s, i) => Math.abs(i - index) > 12 ? null : (
           <button key={s.src} type="button" onClick={() => onIndex(i)} aria-label={`${t('ui.photo')} ${i + 1}`} aria-current={i === index}

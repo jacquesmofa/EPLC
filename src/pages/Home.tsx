@@ -14,7 +14,7 @@ export default function Home() {
   const [cat, setCat] = useState<(typeof CATS)[number]>('all');
   const [view, setView] = useState<number | null>(null);
   const shots = gallery.filter((g) => cat === 'all' || g.cat === cat).slice(0, 11);
-  const lb = shots.map((g) => ({ src: photoUrl(g.id), alt: t(`gallery.alt.${g.id}`) }));
+  const lb = shots.map((g) => ({ src: photoUrl(g.id), alt: t(`gallery.alt.${g.id}`), title: t(`gallery.cats.${g.cat}`) }));
   const values = tv<{ t: string; d: string }[]>('home.values');
   const years = yearsSince(site.founded);
 
@@ -38,7 +38,6 @@ export default function Home() {
         </div>
         <figure className="mx-auto w-full max-w-[25rem] sm:max-w-[30rem] lg:col-span-5">
           <Wreath src={photos.hero} alt={t('home.heroCaption')} priority seal={{ big: yearText(years, info.locale), small: t('home.sealYears') }} />
-          <figcaption className="mx-auto mt-3 w-fit border-s-[3px] border-ember ps-2.5 text-[.8rem] text-soft">{t('home.heroCaption')}</figcaption>
         </figure>
       </section>
 

@@ -99,7 +99,7 @@ export function SectionHead({ kicker, a, b, lead, link, className = '', as: H = 
   );
 }
 
-/** Top of every inner page: breadcrumb, kicker, a front-page headline and a photo with its caption. */
+/** Top of every inner page: breadcrumb, kicker, a front-page headline and a photo. */
 export function PageHero({ kicker, title, lead, image, imageAlt = '', crumbs = [], round = false, children }: {
   kicker?: string; title: string; lead?: string; image?: string; imageAlt?: string; crumbs?: { to: string; label: string }[]; round?: boolean; children?: React.ReactNode;
 }) {
@@ -123,7 +123,6 @@ export function PageHero({ kicker, title, lead, image, imageAlt = '', crumbs = [
         ) : (
           <figure className="lg:col-span-5" data-reveal="zoom">
             <div className="overflow-hidden rounded-[4px]"><Photo src={image} alt={imageAlt} priority sizes="(min-width:1024px) 34vw, 100vw" className="aspect-[4/3] w-full object-cover" /></div>
-            {imageAlt && <figcaption className="mt-2.5 border-s-[3px] border-ember ps-2.5 text-[.8rem] text-soft">{imageAlt}</figcaption>}
           </figure>
         ))}
       </div>

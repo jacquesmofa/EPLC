@@ -75,7 +75,7 @@ export function Programs() {
 export function Events() {
   const { t, tv, info } = useLang();
   const [view, setView] = useState<number | null>(null);
-  const shots = archive.map((e) => ({ src: e.poster, alt: `${t(`events.list.${e.id}.title`)} (${yearText(e.year, info.locale)})` }));
+  const shots = archive.map((e) => ({ src: e.poster, alt: `${t(`events.list.${e.id}.title`)} (${yearText(e.year, info.locale)})`, title: `${t(`events.list.${e.id}.title`)} (${yearText(e.year, info.locale)})` }));
   return (
     <>
       <PageHero kicker={t('events.kicker')} title={t('events.title')} lead={t('events.lead')} image={photos.events} imageAlt={t('gallery.alt.conference-hall')} />
@@ -123,7 +123,7 @@ export function Gallery() {
   const [cat, setCat] = useState<(typeof CATS)[number]>('all');
   const [view, setView] = useState<number | null>(null);
   const list = gallery.filter((g) => cat === 'all' || g.cat === cat);
-  const shots = list.map((g) => ({ src: photoUrl(g.id), alt: t(`gallery.alt.${g.id}`) }));
+  const shots = list.map((g) => ({ src: photoUrl(g.id), alt: t(`gallery.alt.${g.id}`), title: t(`gallery.cats.${g.cat}`) }));
   return (
     <>
       <PageHero kicker={t('gallery.kicker')} title={t('gallery.title')} lead={t('gallery.lead')} />
@@ -139,7 +139,6 @@ export function Gallery() {
           {list.map((g, i) => (
             <button key={g.id} type="button" onClick={() => setView(i)} className="photo-hover group relative mb-3 block w-full break-inside-avoid rounded-[4px] lg:mb-4" aria-label={`${t('ui.zoom')}: ${t(`gallery.alt.${g.id}`)}`}>
               <Photo src={photoUrl(g.id)} alt={t(`gallery.alt.${g.id}`)} sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw" className={`w-full object-cover ${i % 5 === 1 ? 'aspect-[3/4]' : i % 5 === 3 ? 'aspect-square' : 'aspect-[4/3]'}`} />
-              <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2b231c]/75 to-transparent p-3 pt-10 text-start text-[.8rem] text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">{t(`gallery.alt.${g.id}`)}</span>
             </button>
           ))}
         </div>
